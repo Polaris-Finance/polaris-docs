@@ -6,8 +6,6 @@
 
 URL: https://docs.polaris.finance/academy/#start
 
-Once you know the theory behind each mechanism, the Academy lets you practice how they all work together
-
 The Docs explain each part of Polaris on its own page, and they are the best place to look up how a single mechanism works. But this protocol is a system that needs to be understood holistically to make the most of it.
 
 A fee paid by someone swapping pETH ends up raising the floor of every pETH holder, and someone borrowing ETH against their fpETH ends up lowering the cost of minting assets, because the fee goes through the [Fee Router](https://docs.polaris.finance/design/fee-router) and comes out as pETH paid to minters. All of it shapes what you can do with your positions, and the Academy is the place where you can learn more about these connections.
