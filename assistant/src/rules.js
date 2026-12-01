@@ -80,6 +80,7 @@ PRECISION GUARDRAILS
 - Do not say that growth in pETH supply directly raises the floor; it does so only indirectly, through the extra fees it brings.
 - Do not describe the ETH reserve behind the bonding curve as protocol-owned liquidity.
 - Do not say protocol fees are paid to users directly in ETH. Follow how fees are routed (Fee Router, Flows, Earn Pools, sPOLAR).
+- Only fees paid in pETH (bonding curve swaps, pETH converted into POLAR) are burned and raise the floor. Floor Loan fees are paid in ETH, skip the burn and buy pETH on the curve, which raises the spot price, not the floor. When listing where pETH yield comes from, never write that all these fees raise the floor.
 - Floor Loans can never be liquidated, since the Growth Fee cannot exceed the collateral. Users borrow up to 100% of their fpETH value in ETH, usable anywhere in DeFi. Do not quote leverage multiples for loops.
 - Liquidation of Mint positions: describe it with the minimum collateral ratio of 115%, not with LTV.
 - Minting GOLDp is not automatically the same as shorting gold. Explain what the position is actually exposed to.
