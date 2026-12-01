@@ -1697,7 +1697,7 @@ document.querySelectorAll(".pl-content-video").forEach(w=>{
   const paint=()=>{const d=v.duration||0,t=Math.min(v.currentTime,d);bar.max=d;bar.value=t;bar.disabled=!d;bar.style.setProperty("--pl-video-progress",(d?Math.min(100,t/d*100):0)+"%");bar.setAttribute("aria-valuetext",fmt(t)+" of "+fmt(d));time.textContent=fmt(t)+" / "+fmt(d)};
   const tick=()=>{paint();raf=requestAnimationFrame(tick)};
   const toggle=()=>{if(v.paused)v.play().catch(()=>{});else v.pause()};
-  v.addEventListener("loadedmetadata",paint);if(v.readyState>=1)paint();
+  v.addEventListener("loadedmetadata",paint);v.addEventListener("seeked",paint);if(v.readyState>=1)paint();
   v.addEventListener("play",()=>{play.querySelector("svg").innerHTML=PAUSE;play.setAttribute("aria-label","Pause animation");cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
   v.addEventListener("pause",()=>{play.querySelector("svg").innerHTML=PLAY;play.setAttribute("aria-label","Play animation");cancelAnimationFrame(raf);paint()});
   v.addEventListener("ended",()=>{v.currentTime=0;paint()});
@@ -1708,8 +1708,8 @@ document.querySelectorAll(".pl-content-video").forEach(w=>{
   const onFs=()=>{const on=(document.fullscreenElement||document.webkitFullscreenElement)===w;fs.querySelector("path").setAttribute("d",on?FS_OUT:FS_IN);fs.setAttribute("aria-label",on?"Exit full screen":"Full screen");fs.setAttribute("aria-pressed",String(on))};
   document.addEventListener("fullscreenchange",onFs);document.addEventListener("webkitfullscreenchange",onFs);
 });
-/* Leaving a page pauses its video */
-window.addEventListener("hashchange",()=>document.querySelectorAll(".pl-content-video video").forEach(x=>{if(!x.closest(".pg")||getComputedStyle(x.closest(".pg")).display==="none")x.pause()}));
+/* Leaving a page stops its video and rewinds it, so it starts from the beginning on return (as in the Docs) */
+window.addEventListener("hashchange",()=>{const slug=location.hash.slice(1)||"start";document.querySelectorAll(".pl-content-video video").forEach(x=>{const pg=x.closest(".pg");if(pg&&pg.dataset.page===slug)return;x.pause();if(x.currentTime>0)x.currentTime=0})});
 })();</script>
 </body>
 </html>
