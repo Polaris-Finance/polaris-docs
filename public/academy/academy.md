@@ -2,7 +2,7 @@
 
 > Scenario-based guides that show how the parts of Polaris work together. Each page follows one event through the system. Canonical URL: https://docs.polaris.finance/academy/
 
-## Start here
+## Overview
 
 URL: https://docs.polaris.finance/academy/#start
 

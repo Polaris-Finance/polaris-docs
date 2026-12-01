@@ -217,7 +217,7 @@ export const NAVIGATION_GROUPS = [
   {
     id: 'reference',
     type: 'group',
-    label: 'Reference',
+    label: 'Security',
     tone: 'rust',
     children: [
       {
