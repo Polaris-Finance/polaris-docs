@@ -16,3 +16,43 @@ p, li, td, figcaption { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
 /* Reading text one step larger (17 px instead of 16), same line height in proportion. */
 article :is(p, li) { font-size: 17px !important; line-height: 1.72 !important; }
 article td, article th { font-size: 15.5px !important; }
+
+
+/* Docs home: Polaris Academy card and the logo texture on the featured cards (design package, Nov 27). */
+.pl-docs-card-link.pl-docs-featured-card{position:relative}
+.pl-academy-card{color:#F2F5FC;isolation:isolate;background:radial-gradient(90% 120% at 12% -20%, rgba(124,147,255,.30) 0%, rgba(124,147,255,0) 55%), radial-gradient(70% 90% at 105% 120%, rgba(79,196,174,.14) 0%, rgba(79,196,174,0) 60%), #00061A!important}
+.pl-academy-card:is(:hover,:focus-visible){background:radial-gradient(90% 120% at 12% -20%, rgba(124,147,255,.38) 0%, rgba(124,147,255,0) 55%), radial-gradient(70% 90% at 105% 120%, rgba(79,196,174,.18) 0%, rgba(79,196,174,0) 60%), #00061A!important}
+.pl-academy-card .pl-docs-featured-copy h2{color:#F9FCFE}
+.pl-academy-card .pl-docs-featured-copy p{color:rgba(214,224,246,.72)}
+.pl-docs-card-link.pl-docs-featured-card{grid-template-columns:minmax(0,1fr);padding-right:clamp(9rem,26%,13rem)}
+.pl-tex{position:absolute;z-index:0;top:50%;right:-88px;width:400px;height:400px;transform:translateY(-50%);pointer-events:none;color:#FFFFFF}
+.pl-tex-svg{display:block;width:100%;height:100%;overflow:visible}
+.pl-tex-svg path{vector-effect:non-scaling-stroke;stroke-width:1px}
+.pl-tex-lattice{opacity:.24;transition:opacity .4s var(--pl-ease-out,ease-out)}
+.pl-tex-star{filter:none}
+.pl-tex-star use{fill:#0E1A3D}
+.pl-docs-card-link:not(.pl-academy-card) .pl-tex{color:#2A2D33}
+.pl-docs-card-link:not(.pl-academy-card) .pl-tex-lattice{opacity:.2}
+.pl-docs-card-link:not(.pl-academy-card) .pl-tex-star{filter:none}
+.pl-docs-card-link:not(.pl-academy-card) .pl-tex-star use{fill:#E9E9E6}
+html.dark .pl-docs-card-link:not(.pl-academy-card) .pl-tex{color:#FFFFFF}
+html.dark .pl-docs-card-link:not(.pl-academy-card) .pl-tex-star use{fill:#2A2B32}
+.pl-docs-featured-card:is(:hover,:focus-visible) .pl-tex-lattice{opacity:.34}
+.pl-tex-star use{transition:fill .45s var(--pl-ease-out,ease-out)}
+.pl-tex-star{transition:filter .45s var(--pl-ease-out,ease-out)}
+.pl-academy-card:is(:hover,:focus-visible) .pl-tex-star use{fill:#E4EAFF}
+.pl-academy-card:is(:hover,:focus-visible) .pl-tex-star{filter:drop-shadow(0 0 6px rgba(214,224,255,.55)) drop-shadow(0 0 22px rgba(124,147,255,.45))}
+html.dark .pl-docs-featured-card:not(.pl-academy-card):is(:hover,:focus-visible) .pl-tex-star use{fill:#F4F4F2}
+html.dark .pl-docs-featured-card:not(.pl-academy-card):is(:hover,:focus-visible) .pl-tex-star{filter:drop-shadow(0 0 6px rgba(255,255,255,.45)) drop-shadow(0 0 22px rgba(255,255,255,.25))}
+html:not(.dark) .pl-docs-featured-card:not(.pl-academy-card):is(:hover,:focus-visible) .pl-tex-star use{fill:#FFFFFF}
+html:not(.dark) .pl-docs-featured-card:not(.pl-academy-card):is(:hover,:focus-visible) .pl-tex-star{filter:drop-shadow(0 1px 1px rgba(17,19,24,.10)) drop-shadow(0 6px 16px rgba(17,19,24,.10))}
+@media (max-width:48rem){
+ .pl-docs-card-link.pl-docs-featured-card{padding:7.75rem 1rem 1.5rem}
+ .pl-tex{top:-128px;right:auto;left:50%;transform:translateX(-50%)}
+}
+
+/* Docs and Academy tabs next to the wordmark, as on the Academy top bar. */
+.pl-section-tabs{display:flex;align-items:center;gap:2px;margin-left:14px}
+.pl-section-tab{padding:6px 12px;border-radius:999px;font-size:14px;line-height:1.2;color:var(--pl-ink-caption,#5C6370);text-decoration:none}
+.pl-section-tab:hover{color:var(--pl-ink-heading,#0E1014);background:rgba(127,127,127,.12)}
+.pl-section-tab[aria-current]{color:var(--pl-ink-heading,#0E1014);background:rgba(127,127,127,.14)}

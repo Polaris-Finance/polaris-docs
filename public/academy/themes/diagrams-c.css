@@ -1,0 +1,15 @@
+/* Polaris Academy diagrams: the redrawn SVG carries its own background and rim; bars rise once when the figure scrolls
+   into view (none with reduced motion); on phones a diagram keeps a readable width and scrolls sideways inside its card. */
+figure.dc { border: 0 !important; background: none !important; border-radius: 18px !important; overflow: hidden; }
+figure.dc svg, figure.dc svg text { font-family: "Aeonik", system-ui, sans-serif; font-synthesis: none; font-variant-numeric: lining-nums; }
+figure.dc .rise { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+figure.dc.in .rise { transform: none; }
+@media (prefers-reduced-motion: reduce) { figure.dc .rise { transform: none !important; transition: none; } figure.dc .run { display: none; } }
+figure.dc svg[aria-label="Yield and interest over the period"] .rise { transform-origin: 0 50%; transform: scaleX(0); }
+figure.dc.in svg[aria-label="Yield and interest over the period"] .rise { transform: none; }
+
+@media (max-width: 600px) {
+  figure.dc { overflow-x: auto !important; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  figure.dc.end { -webkit-mask-image: none; mask-image: none; }
+  figure.dc > svg { min-width: 600px; }
+}

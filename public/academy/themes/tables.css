@@ -1,0 +1,6 @@
+/* Logos in tables: the token mark sits left of its name, as in the app, without the
+   grey pill around it. */
+table span[style*="border-radius: 999px"] { background: none !important; padding: 0 !important; gap: 7px !important; font-weight: inherit !important; color: inherit !important; font-size: inherit !important; }
+table span[style*="border-radius: 999px"] img { width: 18px !important; height: 18px !important; }
+/* One mark per row, the first token named in it; a pill without a mark reads as plain text. */
+table span[style*="border-radius: 999px"]:not(:has(img)) { gap: 0 !important; }

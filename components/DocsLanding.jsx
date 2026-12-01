@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { pathWithBase } from '../app/site-config.mjs'
 import { Glyph } from './icons/Glyph.js'
-import { LiquidMetalSymbol } from './LiquidMetalSymbol.jsx'
+import { TEXTURE, TEXTURE_WITH_DEFS } from './landing-texture.js'
 
 const entryPoints = [
   {
@@ -87,8 +87,35 @@ function FeaturedLandingCard({ item }) {
         </h2>
         <p>{description}</p>
       </span>
-      <LiquidMetalSymbol image={pathWithBase('/symbol-fallback.png')} />
+      <span
+        className="pl-tex"
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: TEXTURE_WITH_DEFS }}
+      />
     </Link>
+  )
+}
+
+// The Academy is a static site served from public/academy, so a plain link
+// (not next/link) loads it as a full page.
+function AcademyCard() {
+  return (
+    <a
+      className="pl-docs-card-link pl-docs-featured-card pl-academy-card"
+      href={pathWithBase('/academy/')}
+    >
+      <span className="pl-docs-featured-copy">
+        <h2 className="pl-docs-card-title">
+          Polaris Academy
+          <ChevronRight aria-hidden="true" className="pl-docs-title-chevron" />
+        </h2>
+        <p>
+          Once you know the theory behind each mechanism, the Academy lets you practice how they
+          all work together
+        </p>
+      </span>
+      <span className="pl-tex" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TEXTURE }} />
+    </a>
   )
 }
 
@@ -99,6 +126,7 @@ export function DocsLanding() {
     <nav className="pl-docs-home" aria-label="Explore Polaris documentation">
       <div className="pl-docs-entry-grid">
         <FeaturedLandingCard item={featuredEntryPoint} />
+        <AcademyCard />
         {entryPointCards.map((item) => (
           <LandingCard key={item.route} item={item} />
         ))}

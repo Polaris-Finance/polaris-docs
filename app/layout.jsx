@@ -123,12 +123,32 @@ const logo = (
         height={23}
       />
     </span>
-    <span className="pl-logo-docs">Docs</span>
   </a>
 )
 
+// Docs and Academy tabs next to the wordmark. The Academy is a static site in
+// public/academy, so it is a plain link.
+const sectionTabs = (
+  <nav className="pl-section-tabs" aria-label="Sections">
+    <a className="pl-section-tab" href={pathWithBase('/')} aria-current="page">
+      Docs
+    </a>
+    <a className="pl-section-tab" href={pathWithBase('/academy/')}>
+      Academy
+    </a>
+  </nav>
+)
+
 const navbar = (
-  <Navbar logo={logo} logoLink={false}>
+  <Navbar
+    logo={
+      <>
+        {logo}
+        {sectionTabs}
+      </>
+    }
+    logoLink={false}
+  >
     <NavbarActions />
   </Navbar>
 )

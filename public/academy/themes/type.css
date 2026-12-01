@@ -1,0 +1,29 @@
+/* Polaris type on the Academy: Aeonik everywhere (Regular for reading, Pro Medium where the pages used 500 to 700),
+   lining and tabular figures in tables, code keeps a monospace, the Polaris wordmark in the top left.
+   Font files are not included: the licensed Aeonik web files go in public/fonts/, shared with the docs. */
+@font-face { font-family: "Aeonik"; src: url("/fonts/aeonik-400.woff2") format("woff2"), url("/fonts/aeonik-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Aeonik"; src: url("/fonts/aeonik-pro-medium.woff2") format("woff2"), url("/fonts/aeonik-pro-medium.ttf") format("truetype"); font-weight: 500 900; font-display: swap; }
+html, body, button, input, select, textarea, body * { font-family: "Aeonik", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-synthesis: none; }
+code, pre, kbd, samp, code *, pre * { font-family: ui-monospace, "SF Mono", Menlo, monospace !important; }
+body [style*="font-weight: 600"], body [style*="font-weight: 700"], body [style*="font-weight:600"], body [style*="font-weight:700"], h1, h2, h3, h4, strong, b, th { font-weight: 500 !important; }
+table, td, th { font-variant-numeric: lining-nums tabular-nums; }
+body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+h1 { letter-spacing: -.02em; } h2, h3 { letter-spacing: -.012em; }
+
+.brand { gap: 0 !important; }
+.brand img { width: auto !important; height: 27px !important; content: url("../assets/polaris-horizontal-ink.svg"); }
+.brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+p, li, td, figcaption { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+
+@media (max-width: 600px) {
+  .top-in { gap: 10px !important; flex-wrap: nowrap !important; }
+  .brand img { height: 22px !important; }
+  .tabs { display: flex !important; flex-wrap: nowrap !important; gap: 2px !important; }
+  .tabs .tab { white-space: nowrap; padding-inline: 9px !important; }
+  .testnet { display: none !important; }   /* as in the docs on phones */
+  .menu { white-space: nowrap; }
+}
