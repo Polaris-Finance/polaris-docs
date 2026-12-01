@@ -440,7 +440,7 @@ export function AskTheGuide() {
                 {pending ? (
                   <Answer text={pending} />
                 ) : (
-                  <p className="pl-guide-thinking">Reading the docs…</p>
+                  <p className="pl-guide-thinking">Thinking…</p>
                 )}
               </div>
             ) : null}
