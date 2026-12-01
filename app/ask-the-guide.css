@@ -104,6 +104,78 @@
   color: var(--pl-ink-caption);
 }
 
+.pl-guide-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Split-flap title (components/SplitFlapText.jsx) */
+.pl-flap {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  perspective: 240px;
+}
+
+.pl-flap-tile {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(20, 22, 28, 0.06);
+  transition: width 0.15s ease;
+}
+
+.pl-flap-tile::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--pl-overlay-bg, #fff);
+  opacity: 0.9;
+}
+
+.dark .pl-flap-tile {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pl-flap-narrow {
+  width: 0.72em;
+}
+
+.pl-flap-wide {
+  width: 1.2em;
+}
+
+.pl-flap-space {
+  width: 0.36em;
+  background: transparent !important;
+}
+
+.pl-flap-space::after {
+  display: none;
+}
+
+.pl-flap-char {
+  display: inline-block;
+  transform-origin: 50% 50%;
+  animation: pl-flap-in 70ms ease-out;
+}
+
+@keyframes pl-flap-in {
+  from {
+    transform: rotateX(-85deg);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 .pl-guide-header-actions {
   display: flex;
   align-items: center;
@@ -529,7 +601,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pl-guide,
-  .pl-guide-launcher {
+  .pl-guide-launcher,
+  .pl-flap-char {
     animation: none;
     transition: none;
   }

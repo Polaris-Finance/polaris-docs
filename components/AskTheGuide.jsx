@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react
 import { usePathname } from 'next/navigation'
 import { ASK_GUIDE_ENDPOINT, SITE_URL } from '../app/site-config.mjs'
 import { ClickToPlayVideo } from './ClickToPlayVideo'
+import { SplitFlapText } from './SplitFlapText'
 
 // Videos the guide may embed with a [[video:id]] tag on its own line. The ids and
 // descriptions must match the VISUALS list in assistant/src/rules.js.
@@ -81,6 +82,21 @@ const SUGGESTIONS = [
   'What is the difference between pETH, fpETH and vpETH?',
   'Can a Floor Loan be liquidated?',
   'Where does Earn Pool yield come from?'
+]
+
+// The panel title cycles through these until the visitor starts typing.
+const TITLE_PHRASES = [
+  'Ask in any language',
+  'Chiedi nella tua lingua',
+  'Écrivez dans votre langue',
+  'Pregunta en tu idioma',
+  '用你的语言提问',
+  'Frag in deiner Sprache',
+  'あなたの言語で質問',
+  'Pergunte no seu idioma',
+  '원하는 언어로 질문하세요',
+  'Спросите на своём языке',
+  'Kendi dilinde sor'
 ]
 
 const MAX_HISTORY = 6
@@ -380,7 +396,7 @@ export function AskTheGuide() {
         >
           <header className="pl-guide-header">
             <h2 id={titleId} className="pl-guide-title">
-              Ask in any language
+              <SplitFlapText phrases={TITLE_PHRASES} active={!draft} />
             </h2>
             <div className="pl-guide-header-actions">
               {!empty ? (
