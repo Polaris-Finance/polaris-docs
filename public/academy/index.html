@@ -385,7 +385,8 @@ html.dark .top .tab.is-on,html.dark .top .tab[aria-current]{background:rgba(127,
 .side .sub{border-radius:8px;transition:color .18s ease-out}
 .side .sub:hover,.side .sub:focus-visible{background:transparent !important;color:#343433;font-weight:500}
 html.dark .side .sub:hover,html.dark .side .sub:focus-visible{background:transparent !important;color:#FFFFFF}
-.side .sub.is-on .nav-ic{stroke-width:2.15}
+.side .nav-ic:not(.ph),.side .sub.is-on .nav-ic:not(.ph){stroke-width:1.125 !important}
+.side .nav-ic [data-tone=soft]{opacity:1 !important}
 /* Footer: the same footer as the Docs (components/PolarisFooter.jsx), sized like the top bar */
 .pl-footer{width:100%;background:var(--bg);color:#6D6B69}
 .pl-footer-inner{display:flex;flex-direction:column;max-width:calc(var(--shell) + 2 * var(--pad));margin:0 auto;box-sizing:border-box;padding:40px calc(max(var(--pad),env(safe-area-inset-right,0px)) + 1.4rem) max(32px,env(safe-area-inset-bottom,0px)) calc(max(var(--pad),env(safe-area-inset-left,0px)) + 1.4rem)}
