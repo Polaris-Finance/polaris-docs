@@ -12,6 +12,12 @@ database_name = "polaris-ask-the-guide"
 # Filled in after `npx wrangler d1 create polaris-ask-the-guide` (see README).
 database_id = "REPLACE_WITH_DATABASE_ID"
 
+# Model and reasoning effort for answers. Haiku 5.5 at xhigh is the default;
+# use "high" for faster first words, or claude-sonnet-5-5 for the larger model.
+[vars]
+ASSISTANT_MODEL = "claude-haiku-5-5"
+ASSISTANT_EFFORT = "xhigh"
+
 [observability]
 enabled = true
 

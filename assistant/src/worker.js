@@ -6,8 +6,13 @@
 
 import { RULES } from './rules.js'
 
-const MODEL = 'claude-sonnet-5-5'
-const MAX_TOKENS = 1500
+// Model and effort can be changed without touching the code, with the
+// ASSISTANT_MODEL and ASSISTANT_EFFORT vars in wrangler.toml (or --var in dev).
+// Haiku 5.5 at xhigh effort answered close to Sonnet 5.5 in testing at a
+// fraction of the cost. Its thinking counts toward MAX_TOKENS, hence the margin.
+const DEFAULT_MODEL = 'claude-haiku-5-5'
+const DEFAULT_EFFORT = 'xhigh'
+const MAX_TOKENS = 8000
 // The docs (llms-full.txt) and the Academy (academy/academy.md) are read from the
 // published site. Set DOCS_BASE_URL (for example http://localhost:3000 with
 // `wrangler dev --var DOCS_BASE_URL:http://localhost:3000`) to test unpublished content.
@@ -174,15 +179,16 @@ async function handleAsk(request, env, ctx, origin) {
       'content-type': 'application/json'
     },
     body: JSON.stringify({
-      model: MODEL,
+      model: env.ASSISTANT_MODEL || DEFAULT_MODEL,
       max_tokens: MAX_TOKENS,
+      output_config: { effort: env.ASSISTANT_EFFORT || DEFAULT_EFFORT },
       stream: true,
       system: [
         { type: 'text', text: RULES },
         {
           type: 'text',
           text: `=== POLARIS DOCUMENTATION (authoritative) ===\n\n${docs}\n=== END OF DOCUMENTATION ===`,
-          cache_control: { type: 'ephemeral' }
+          cache_control: { type: 'ephemeral', ttl: '1h' }
         }
       ],
       messages: messages.map(({ role, content }) => ({ role, content: content.trim() }))

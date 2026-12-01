@@ -17,7 +17,9 @@ How it works:
   both are read from (see "Test locally").
 - Rules live in `src/rules.js`. Videos the guide may show are listed there and in
   `VIDEOS` in `components/AskTheGuide.jsx`; keep both lists in sync.
-- Model: `claude-sonnet-5-5`, with the docs prompt-cached.
+- Model: `claude-haiku-5-5` at `xhigh` effort by default, with the docs prompt-cached for 1 hour.
+  Change `ASSISTANT_MODEL` / `ASSISTANT_EFFORT` in `wrangler.toml` (for example `high` for
+  faster first words, or `claude-sonnet-5-5`), or pass `--var ASSISTANT_EFFORT:high` to `wrangler dev`.
 - Every question and answer is stored in D1 (`questions` table), without any
   visitor identifier.
 
