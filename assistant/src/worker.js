@@ -12,7 +12,9 @@ import { RULES } from './rules.js'
 // fraction of the cost. Its thinking counts toward MAX_TOKENS, hence the margin.
 const DEFAULT_MODEL = 'claude-haiku-5-5'
 const DEFAULT_EFFORT = 'xhigh'
-const MAX_TOKENS = 8000
+const MAX_TOKENS = 16000
+// Haiku 5.5 is billed at a higher rate once a prompt passes 100,000 tokens.
+const PROMPT_TOKEN_WARNING = 95_000
 // The docs (llms-full.txt) and the Academy (academy/academy.md) are read from the
 // published site. Set DOCS_BASE_URL (for example http://localhost:3000 with
 // `wrangler dev --var DOCS_BASE_URL:http://localhost:3000`) to test unpublished content.
@@ -133,6 +135,15 @@ function relayText(upstream, writer) {
           if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta') {
             answer += event.delta.text
             await writer.write(encoder.encode(event.delta.text))
+          } else if (event.type === 'message_start' && event.message?.usage) {
+            const u = event.message.usage
+            const prompt =
+              (u.input_tokens || 0) +
+              (u.cache_read_input_tokens || 0) +
+              (u.cache_creation_input_tokens || 0)
+            if (prompt > PROMPT_TOKEN_WARNING) {
+              console.warn(`prompt is ${prompt} tokens, close to the 100k Haiku price step`)
+            }
           } else if (event.type === 'message_delta' && event.delta?.stop_reason) {
             stopReason = event.delta.stop_reason
           } else if (event.type === 'error') {
