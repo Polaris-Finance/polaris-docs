@@ -26,6 +26,7 @@ import {
 import 'nextra-theme-docs/style.css'
 import './globals.css'
 import './ask-the-guide.css'
+import './brand-type.css'
 
 const GOOGLE_ANALYTICS_ID = 'G-JPV6PSJCVX'
 

@@ -1,0 +1,18 @@
+/* Polaris docs in the brand's type and marks. Aeonik everywhere as in the app, the landing and the Academy, Aeonik Pro
+   Medium where the docs used 500 to 700 (no faux bold), code keeps a monospace; the token marks and the wordmark are
+   swapped as files. Production needs CoType's licensed web files in public/fonts/ (aeonik-400 and aeonik-pro-medium, .woff2 or .ttf). */
+@font-face { font-family: "Aeonik"; src: url("/fonts/aeonik-400.woff2") format("woff2"), url("/fonts/aeonik-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Aeonik"; src: url("/fonts/aeonik-pro-medium.woff2") format("woff2"), url("/fonts/aeonik-pro-medium.ttf") format("truetype"); font-weight: 500 900; font-display: swap; }
+:root { --font-sans-stack: "Aeonik", system-ui, sans-serif; }
+html, body, button, input, select, textarea, body * { font-family: "Aeonik", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-synthesis: none; }
+code, pre, kbd, samp, code *, pre * { font-family: ui-monospace, "SF Mono", Menlo, monospace !important; }
+h1, h2, h3, h4, h5, strong, b, th, [class*="font-semibold"], [class*="font-bold"], [class*="font-medium"] { font-weight: 500 !important; }
+body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+table, td, th { font-variant-numeric: lining-nums tabular-nums; }
+h1 { letter-spacing: -.02em; } h2, h3 { letter-spacing: -.012em; }
+p, li, td, figcaption { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+/* the wordmark a touch larger, as on the Academy */
+.pl-logo-image { height: 25px !important; width: auto !important; }
+/* Reading text one step larger (17 px instead of 16), same line height in proportion. */
+article :is(p, li) { font-size: 17px !important; line-height: 1.72 !important; }
+article td, article th { font-size: 15.5px !important; }
