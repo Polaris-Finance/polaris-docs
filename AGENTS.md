@@ -28,3 +28,13 @@ Push to `main` → `.github/workflows/deploy.yml` → GitHub Pages at docs.polar
 - For a content task, read only the relevant content/<topic>/ folder — never sweep the whole content tree.
 - MDX: no `> [!NOTE]` callouts or `<!-- -->` comments; use `> **Note:**` and `{/* ... */}`.
 - Keep the `zod` 4.1.12 override in package.json (Nextra 4.6.1 prerender breaks on newer zod).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
