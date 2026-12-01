@@ -404,6 +404,32 @@ html.dark .side .sub:hover,html.dark .side .sub:focus-visible{background:transpa
 html.dark .pl-footer,html.dark .pl-footer-identity{color:#A3A3A3}
 html.dark .pl-footer-link{background:#16171B;color:#E0E0E0;box-shadow:0 1px 1px rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.12)}
 html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
+/* Videos: the same click-to-play player as the Docs (components/ClickToPlayVideo.jsx), so the
+   browser's own controls and loading spinner never show. The video files and their look are unchanged. */
+.pl-video-frame{position:relative;display:block}
+.pl-video-hit{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;padding:0}
+.pl-video-controls{display:flex;align-items:center;gap:.75rem;margin-top:.75rem;color:#474645}
+.pl-video-toggle{display:inline-flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid rgba(44,74,110,.05);border-radius:999px;background:rgba(44,74,110,.045);color:inherit;cursor:pointer}
+.pl-video-toggle:hover{background:#F7F6F6}
+.pl-video-toggle:focus-visible,.pl-video-scrub:focus-visible{outline:2px solid #2F6D68;outline-offset:2px}
+.pl-video-scrub{--pl-video-accent:#3b6ba5;flex:1;min-width:0;height:16px;margin:0;padding:0;background:transparent;cursor:pointer;appearance:none;-webkit-appearance:none}
+.pl-video-scrub:disabled{cursor:default;opacity:.5}
+.pl-video-scrub::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,var(--pl-video-accent) var(--pl-video-progress,0%),color-mix(in srgb,#6D6B69 30%,transparent) var(--pl-video-progress,0%))}
+.pl-video-scrub::-webkit-slider-thumb{width:12px;height:12px;margin-top:-4px;border:0;border-radius:999px;background:var(--pl-video-accent);appearance:none;-webkit-appearance:none}
+.pl-video-scrub::-moz-range-track{height:4px;border-radius:999px;background:color-mix(in srgb,#6D6B69 30%,transparent)}
+.pl-video-scrub::-moz-range-progress{height:4px;border-radius:999px;background:var(--pl-video-accent)}
+.pl-video-scrub::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:999px;background:var(--pl-video-accent)}
+.pl-video-time{flex:none;min-width:5.5ch;color:#6D6B69;font-size:.8125rem;font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:480px){.pl-video-time{display:none}}
+html.dark .pl-video-controls{color:#E0E0E0}
+html.dark .pl-video-toggle{border-color:rgba(255,255,255,.06);background:#1B1C22}
+html.dark .pl-video-toggle:hover{background:#26272E}
+html.dark .pl-video-toggle:focus-visible,html.dark .pl-video-scrub:focus-visible{outline-color:#74B3AD}
+html.dark .pl-video-time{color:#A3A3A3}
+html.dark .pl-video-scrub::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--pl-video-accent) var(--pl-video-progress,0%),color-mix(in srgb,#A3A3A3 30%,transparent) var(--pl-video-progress,0%))}
+.pl-content-video:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;margin:0;padding:24px;box-sizing:border-box;background:#fff}
+.pl-content-video:fullscreen .pl-video-frame,.pl-content-video:fullscreen .pl-video-controls{width:min(100%,calc((100vh - 48px - 56px) * 16 / 9))}
+html.dark .pl-content-video:fullscreen{background:rgb(10 14 24)}
 .top .brand{position:relative;top:1px}
 .top .theme-btn{margin-right:-7px}
 .top .search{padding-left:30px !important;background-size:16px !important;background-position:8px 50% !important}
@@ -456,7 +482,7 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 <h1 style="margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em;">Follow the ETH</h1>
 
-<video preload="metadata" poster="assets/video-2-follow-eth-c.jpg" src="assets/video-2-follow-eth-c.mp4" muted loop playsinline controls style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;"></video>
+<div class="pl-content-video"><span class="pl-video-frame"><video class="pl-video" preload="metadata" poster="assets/video-2-follow-eth-c.jpg" src="assets/video-2-follow-eth-c.mp4" muted loop playsinline style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;" disablepictureinpicture disableremoteplayback></video><button type="button" class="pl-video-hit" tabindex="-1" aria-hidden="true"></button></span><div class="pl-video-controls"><button type="button" class="pl-video-toggle pl-video-play" aria-label="Play animation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/></svg></button><input type="range" class="pl-video-scrub" min="0" max="0" step="0.01" value="0" disabled aria-label="Animation position"><span class="pl-video-time" aria-hidden="true">0:00 / 0:00</span><button type="button" class="pl-video-toggle pl-video-fullscreen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 <p class="p">The easiest way to understand Polaris is to follow a single deposit around the system. So let's take 15 ETH, see where it goes and how the value it helps create finds its way back.</p>
 <p class="p">In the examples ETH trades at $2,000 and pETH at 1.50 ETH, made of a 1.20 ETH floor and a 0.30 ETH premium. All figures are illustrative.</p>
@@ -503,7 +529,7 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 <h1 style="margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em;">Where the yield comes from</h1>
 
-<video preload="metadata" poster="assets/video-1-yield-c.jpg" src="assets/video-1-yield-c.mp4" muted loop playsinline controls style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;"></video>
+<div class="pl-content-video"><span class="pl-video-frame"><video class="pl-video" preload="metadata" poster="assets/video-1-yield-c.jpg" src="assets/video-1-yield-c.mp4" muted loop playsinline style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;" disablepictureinpicture disableremoteplayback></video><button type="button" class="pl-video-hit" tabindex="-1" aria-hidden="true"></button></span><div class="pl-video-controls"><button type="button" class="pl-video-toggle pl-video-play" aria-label="Play animation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/></svg></button><input type="range" class="pl-video-scrub" min="0" max="0" step="0.01" value="0" disabled aria-label="Animation position"><span class="pl-video-time" aria-hidden="true">0:00 / 0:00</span><button type="button" class="pl-video-toggle pl-video-fullscreen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 <p class="p">All yield in Polaris is paid by someone doing something inside the protocol. No new tokens are printed to pay for it, so once you know who is paying, you also know when a position is likely to earn more and when it will earn less.</p>
 
@@ -1095,7 +1121,7 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 <h1 style="margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em;">How the peg holds</h1>
 
-<video preload="metadata" poster="assets/video-3-peg-c.jpg" src="assets/video-3-peg-c.mp4" muted="" loop="" playsinline="" controls="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;"></video>
+<div class="pl-content-video"><span class="pl-video-frame"><video class="pl-video" preload="metadata" poster="assets/video-3-peg-c.jpg" src="assets/video-3-peg-c.mp4" muted="" loop="" playsinline="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;" disablepictureinpicture disableremoteplayback></video><button type="button" class="pl-video-hit" tabindex="-1" aria-hidden="true"></button></span><div class="pl-video-controls"><button type="button" class="pl-video-toggle pl-video-play" aria-label="Play animation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/></svg></button><input type="range" class="pl-video-scrub" min="0" max="0" step="0.01" value="0" disabled aria-label="Animation position"><span class="pl-video-time" aria-hidden="true">0:00 / 0:00</span><button type="button" class="pl-video-toggle pl-video-fullscreen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 <p class="p">When USDp trades away from $1, Polaris doesn't wait for minters to react: arbitrageurs can buy or redeem at peg directly against the protocol. The market changes its own size until the price comes back, and every position in it takes part. Following a single peg trade from start to finish is a good way to see how many parts of the system move together.</p>
 <p class="p">The example uses USDp, but GOLDp works exactly the same way, with the price of gold as its target instead of $1.</p>
@@ -1157,7 +1183,7 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 <h1 style="margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em;">How Polaris absorbs an ETH drop</h1>
 
-<video preload="metadata" poster="assets/video-4-eth-drop-c.jpg" src="assets/video-4-eth-drop-c.mp4" muted loop playsinline controls style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;"></video>
+<div class="pl-content-video"><span class="pl-video-frame"><video class="pl-video" preload="metadata" poster="assets/video-4-eth-drop-c.jpg" src="assets/video-4-eth-drop-c.mp4" muted loop playsinline style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;" disablepictureinpicture disableremoteplayback></video><button type="button" class="pl-video-hit" tabindex="-1" aria-hidden="true"></button></span><div class="pl-video-controls"><button type="button" class="pl-video-toggle pl-video-play" aria-label="Play animation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/></svg></button><input type="range" class="pl-video-scrub" min="0" max="0" step="0.01" value="0" disabled aria-label="Animation position"><span class="pl-video-time" aria-hidden="true">0:00 / 0:00</span><button type="button" class="pl-video-toggle pl-video-fullscreen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 
 <p class="p">To keep the numbers simple, pETH is assumed to move with ETH in dollar terms. All figures are illustrative.</p>
@@ -1237,7 +1263,7 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 <h1 style="margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em;">How deposits shape pETH</h1>
 
-<video preload="metadata" poster="assets/video-5-deposits-c.jpg" src="assets/video-5-deposits-c.mp4" muted="" loop="" playsinline="" controls="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;"></video>
+<div class="pl-content-video"><span class="pl-video-frame"><video class="pl-video" preload="metadata" poster="assets/video-5-deposits-c.jpg" src="assets/video-5-deposits-c.mp4" muted="" loop="" playsinline="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;" disablepictureinpicture disableremoteplayback></video><button type="button" class="pl-video-hit" tabindex="-1" aria-hidden="true"></button></span><div class="pl-video-controls"><button type="button" class="pl-video-toggle pl-video-play" aria-label="Play animation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/></svg></button><input type="range" class="pl-video-scrub" min="0" max="0" step="0.01" value="0" disabled aria-label="Animation position"><span class="pl-video-time" aria-hidden="true">0:00 / 0:00</span><button type="button" class="pl-video-toggle pl-video-fullscreen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 <p class="p">The amount of ETH inside Polaris changes all the time, as new users arrive and others leave. Those movements change the value of pETH, but only one part of it, so knowing which part is the key to reading what happens to every position.</p>
 
@@ -1309,7 +1335,7 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 <h1 style="margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em;">How markets protect themselves</h1>
 
-<video preload="metadata" poster="assets/video-6-markets-c.jpg" src="assets/video-6-markets-c.mp4" muted="" loop="" playsinline="" controls="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;"></video>
+<div class="pl-content-video"><span class="pl-video-frame"><video class="pl-video" preload="metadata" poster="assets/video-6-markets-c.jpg" src="assets/video-6-markets-c.mp4" muted="" loop="" playsinline="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;" disablepictureinpicture disableremoteplayback></video><button type="button" class="pl-video-hit" tabindex="-1" aria-hidden="true"></button></span><div class="pl-video-controls"><button type="button" class="pl-video-toggle pl-video-play" aria-label="Play animation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/></svg></button><input type="range" class="pl-video-scrub" min="0" max="0" step="0.01" value="0" disabled aria-label="Animation position"><span class="pl-video-time" aria-hidden="true">0:00 / 0:00</span><button type="button" class="pl-video-toggle pl-video-fullscreen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 <p class="p">Polaris is built to run indefinitely, so every pAsset market has rules for every situation it could end up in, including the rare one where its collateral no longer covers its debt. Nobody needs to pause the market or decide what to do, because each stage is already written into the contracts.</p>
 
@@ -1369,7 +1395,7 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 <h1 style="margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em;">How it all connects</h1>
 
-<video preload="metadata" poster="assets/video-7-connects-c.jpg" src="assets/video-7-connects-c.mp4" muted="" loop="" playsinline="" controls="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;"></video>
+<div class="pl-content-video"><span class="pl-video-frame"><video class="pl-video" preload="metadata" poster="assets/video-7-connects-c.jpg" src="assets/video-7-connects-c.mp4" muted="" loop="" playsinline="" style="width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#0E1118;object-fit:cover;" disablepictureinpicture disableremoteplayback></video><button type="button" class="pl-video-hit" tabindex="-1" aria-hidden="true"></button></span><div class="pl-video-controls"><button type="button" class="pl-video-toggle pl-video-play" aria-label="Play animation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/></svg></button><input type="range" class="pl-video-scrub" min="0" max="0" step="0.01" value="0" disabled aria-label="Animation position"><span class="pl-video-time" aria-hidden="true">0:00 / 0:00</span><button type="button" class="pl-video-toggle pl-video-fullscreen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 <p class="p">Every page so far has followed one event through the system. This last one steps back and looks at the patterns they all share, because once you see them, you can work out on your own how almost anything in Polaris will play out.</p>
 
@@ -1660,5 +1686,30 @@ html.dark .pl-footer-link:hover{background:#26272E;color:#FFFFFF}
 
 </script>
 <script src="themes/diagrams-c.js"></script>
-<script>/* phone search: the icon opens the search box over the bar; Escape or leaving it closes it */(()=>{const t=document.querySelector(".top"),b=document.querySelector(".search-ic"),s=t&&t.querySelector(".search");if(!b||!s)return;const close=()=>t.classList.remove("searching");b.addEventListener("click",()=>{t.classList.add("searching");const i=s.matches("input")?s:s.querySelector("input");(i||s).focus&&(i||s).focus();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.addEventListener("click",e=>{if(t.classList.contains("searching")&&!e.target.closest(".search,.search-ic"))close()});})();</script></body>
+<script>/* phone search: the icon opens the search box over the bar; Escape or leaving it closes it */(()=>{const t=document.querySelector(".top"),b=document.querySelector(".search-ic"),s=t&&t.querySelector(".search");if(!b||!s)return;const close=()=>t.classList.remove("searching");b.addEventListener("click",()=>{t.classList.add("searching");const i=s.matches("input")?s:s.querySelector("input");(i||s).focus&&(i||s).focus();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.addEventListener("click",e=>{if(t.classList.contains("searching")&&!e.target.closest(".search,.search-ic"))close()});})();</script><script>/* Click-to-play videos, as in the Docs: play/pause, scrub bar, time and full screen */(()=>{
+const fmt=s=>{s=Number.isFinite(s)&&s>0?Math.floor(s):0;return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const PLAY='<path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor"/>';
+const PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>';
+const FS_IN="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",FS_OUT="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5";
+document.querySelectorAll(".pl-content-video").forEach(w=>{
+  const v=w.querySelector("video"),hit=w.querySelector(".pl-video-hit"),play=w.querySelector(".pl-video-play"),bar=w.querySelector(".pl-video-scrub"),time=w.querySelector(".pl-video-time"),fs=w.querySelector(".pl-video-fullscreen");
+  if(!v)return;let raf=0;
+  const paint=()=>{const d=v.duration||0,t=Math.min(v.currentTime,d);bar.max=d;bar.value=t;bar.disabled=!d;bar.style.setProperty("--pl-video-progress",(d?Math.min(100,t/d*100):0)+"%");bar.setAttribute("aria-valuetext",fmt(t)+" of "+fmt(d));time.textContent=fmt(t)+" / "+fmt(d)};
+  const tick=()=>{paint();raf=requestAnimationFrame(tick)};
+  const toggle=()=>{if(v.paused)v.play().catch(()=>{});else v.pause()};
+  v.addEventListener("loadedmetadata",paint);if(v.readyState>=1)paint();
+  v.addEventListener("play",()=>{play.querySelector("svg").innerHTML=PAUSE;play.setAttribute("aria-label","Pause animation");cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
+  v.addEventListener("pause",()=>{play.querySelector("svg").innerHTML=PLAY;play.setAttribute("aria-label","Play animation");cancelAnimationFrame(raf);paint()});
+  v.addEventListener("ended",()=>{v.currentTime=0;paint()});
+  hit.addEventListener("click",toggle);play.addEventListener("click",toggle);
+  bar.addEventListener("input",()=>{v.currentTime=Number(bar.value);paint()});
+  fs.addEventListener("click",()=>{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+    if(w.requestFullscreen)w.requestFullscreen().catch(()=>{});else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+  const onFs=()=>{const on=(document.fullscreenElement||document.webkitFullscreenElement)===w;fs.querySelector("path").setAttribute("d",on?FS_OUT:FS_IN);fs.setAttribute("aria-label",on?"Exit full screen":"Full screen");fs.setAttribute("aria-pressed",String(on))};
+  document.addEventListener("fullscreenchange",onFs);document.addEventListener("webkitfullscreenchange",onFs);
+});
+/* Leaving a page pauses its video */
+window.addEventListener("hashchange",()=>document.querySelectorAll(".pl-content-video video").forEach(x=>{if(!x.closest(".pg")||getComputedStyle(x.closest(".pg")).display==="none")x.pause()}));
+})();</script>
+</body>
 </html>
