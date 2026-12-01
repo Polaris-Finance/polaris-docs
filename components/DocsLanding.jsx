@@ -110,8 +110,8 @@ function AcademyCard() {
           <ChevronRight aria-hidden="true" className="pl-docs-title-chevron" />
         </h2>
         <p>
-          Once you know the theory behind each mechanism, the Academy lets you practice how they
-          all work together
+          Once you know the theory behind each mechanism, the Academy lets you practice how they all
+          work together
         </p>
       </span>
       <span className="pl-tex" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TEXTURE }} />

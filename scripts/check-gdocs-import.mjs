@@ -51,6 +51,8 @@ if (!existsSync(outDir)) {
 
 for (const file of walk(outDir)) {
   const rel = path.relative(root, file)
+  // The Academy is a separate static site, not an MDX page from the Google Docs round trip.
+  if (rel.startsWith(`out${path.sep}academy${path.sep}`)) continue
   const html = readFileSync(file, 'utf8')
   const article = articleHtml(html)
   if (!article) continue
