@@ -244,6 +244,7 @@ export const NAVIGATION_GROUPS = [
 ]
 
 export const FOOTER_LINKS = [
+  { type: 'external', label: 'Website', href: EXTERNAL_LINKS.website },
   { type: 'artifact', label: 'LLMs.txt', href: '/llms.txt' },
   { type: 'external', label: 'GitHub', href: EXTERNAL_LINKS.github, icon: 'github' },
   { type: 'external', label: 'X', href: EXTERNAL_LINKS.x, icon: 'x' }

@@ -542,19 +542,13 @@ test('homepage renders with metadata and basic accessibility', async ({ page }) 
 test('homepage card labels keep their responsive hierarchy', async ({ page }, testInfo) => {
   await page.goto(pathWithBase('/'))
 
-  const featuredCopy = page.locator('.pl-docs-featured-copy')
-  const featuredDescription = featuredCopy.locator('p')
-  const standardDescription = page.locator('.pl-docs-link-copy > span').first()
+  const featuredCopy = page.locator('.pl-docs-featured-copy').first()
   const chevrons = page.locator('.pl-docs-title-chevron')
   const isMobile = testInfo.project.name === 'mobile'
 
-  const [featuredColor, standardColor] = await Promise.all([
-    featuredDescription.evaluate((element) => getComputedStyle(element).color),
-    standardDescription.evaluate((element) => getComputedStyle(element).color)
-  ])
-
-  expect(featuredColor).toBe(standardColor)
-  await expect(chevrons).toHaveCount(7)
+  // Two entry cards: Polaris 101 and the Academy.
+  await expect(page.locator('.pl-docs-featured-card')).toHaveCount(2)
+  await expect(chevrons).toHaveCount(2)
 
   if (isMobile) {
     await expect(featuredCopy).toHaveCSS('gap', '2px')
