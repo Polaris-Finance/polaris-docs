@@ -26,21 +26,21 @@ export const NAVIGATION_GROUPS = [
         metaKey: 'index',
         label: 'Overview',
         route: '/',
-        icon: 'FileText',
+        icon: 'ph:house-simple',
         theme: { copyPage: false, pagination: false },
         kind: 'concept'
       },
-      page('polaris-101', 'polaris-101', 'Polaris 101', '/polaris-101', 'BookOpen'),
+      page('polaris-101', 'polaris-101', 'Polaris 101', '/polaris-101', 'ph:book-open-text'),
       {
         id: 'overview',
         type: 'folder',
         metaKey: 'overview',
         label: 'Foundation',
         routePrefix: '/overview',
-        icon: 'Compass',
+        icon: 'ph:star-four',
         children: [
-          page('manifesto', 'manifesto', 'Manifesto', '/overview/manifesto', 'ScrollText'),
-          page('why-peth', 'why-peth', 'Why pETH', '/overview/why-peth', 'Gem'),
+          page('manifesto', 'manifesto', 'Manifesto', '/overview/manifesto', 'ph:scroll'),
+          page('why-peth', 'why-peth', 'Why pETH', '/overview/why-peth', 'ph:diamond'),
           page('vision', 'vision', 'Vision', '/overview/vision', 'Telescope')
         ]
       }
@@ -75,14 +75,14 @@ export const NAVIGATION_GROUPS = [
         metaKey: 'architecture',
         label: 'Core Architecture',
         routePrefix: '/architecture',
-        icon: 'Network',
+        icon: 'ph:cube',
         children: [
           page(
             'bonding-curve',
             'bonding-curve',
             'Bonding Curve',
             '/architecture/bonding-curve',
-            'ChartLine'
+            'ph:chart-line'
           ),
           page(
             'passet-minting',
@@ -96,7 +96,7 @@ export const NAVIGATION_GROUPS = [
             'passet-markets',
             'pAsset Markets',
             '/architecture/passet-markets',
-            'Landmark'
+            'ph:storefront'
           ),
           page('earn-pools', 'earn-pools', 'Earn Pools', '/architecture/earn-pools', 'Vault'),
           page(
@@ -104,11 +104,23 @@ export const NAVIGATION_GROUPS = [
             'reserve-loans',
             'Floor Loans',
             '/architecture/reserve-loans',
-            'HandCoins'
+            'ph:hand-coins'
           ),
-          page('stewardship', 'stewardship', 'Stewardship', '/architecture/stewardship', 'Scale'),
-          page('flows', 'flows', 'Flows', '/architecture/flows', 'Workflow'),
-          page('tokenomics', 'tokenomics', 'Tokenomics', '/architecture/tokenomics', 'ChartPie')
+          page(
+            'stewardship',
+            'stewardship',
+            'Stewardship',
+            '/architecture/stewardship',
+            'ph:scales'
+          ),
+          page('flows', 'flows', 'Flows', '/architecture/flows', 'ph:flow-arrow'),
+          page(
+            'tokenomics',
+            'tokenomics',
+            'Tokenomics',
+            '/architecture/tokenomics',
+            'ph:chart-pie-slice'
+          )
         ]
       },
       {
@@ -120,13 +132,13 @@ export const NAVIGATION_GROUPS = [
         icon: 'Cog',
         tone: 'teal',
         children: [
-          page('fee-router', 'fee-router', 'Fee Router', '/design/fee-router', 'Route'),
+          page('fee-router', 'fee-router', 'Fee Router', '/design/fee-router', 'ph:path'),
           page(
             'revenue-model',
             'revenue-model',
             'Revenue Model',
             '/design/revenue-model',
-            'BadgeDollarSign'
+            'ph:currency-circle-dollar'
           ),
           page(
             'adaptive-peg-defence',
@@ -140,31 +152,37 @@ export const NAVIGATION_GROUPS = [
             'spike-and-decay-fees',
             'Spike-and-Decay Pricing',
             '/design/spike-and-decay-fees',
-            'Activity'
+            'ph:pulse'
           ),
           page(
             'interest-rates',
             'interest-rates',
             'Interest Rates',
             '/design/interest-rates',
-            'Percent'
+            'ph:percent'
           ),
-          page('conversions', 'conversions', 'Conversions', '/design/conversions', 'RefreshCw'),
-          page('liquidations', 'liquidations', 'Liquidations', '/design/liquidations', 'Gavel'),
-          page('oracles', 'oracles', 'Oracles', '/design/oracles', 'RadioTower'),
+          page(
+            'conversions',
+            'conversions',
+            'Conversions',
+            '/design/conversions',
+            'ph:arrows-clockwise'
+          ),
+          page('liquidations', 'liquidations', 'Liquidations', '/design/liquidations', 'ph:gavel'),
+          page('oracles', 'oracles', 'Oracles', '/design/oracles', 'ph:broadcast'),
           page(
             'defensive-mode',
             'defensive-mode',
             'Defensive Mode',
             '/design/defensive-mode',
-            'ShieldAlert'
+            'ph:shield-warning'
           ),
           page(
             'recovery-mode',
             'recovery-mode',
             'Recovery Mode',
             '/design/recovery-mode',
-            'LifeBuoy'
+            'ph:lifebuoy'
           )
         ]
       }
@@ -182,34 +200,41 @@ export const NAVIGATION_GROUPS = [
         metaKey: 'testnet',
         label: 'Testnet Guide',
         routePrefix: '/testnet',
-        icon: 'FlaskConical',
+        icon: 'ph:play-circle',
         children: [
           page(
             'dashboard',
             'dashboard',
             'Dashboard',
             '/testnet/dashboard',
-            'LayoutDashboard',
+            'ph:squares-four',
             'app'
           ),
-          page('guide', 'guide', 'Guide', '/testnet/guide', 'Map', 'app'),
-          page('swap', 'swap', 'Swap', '/testnet/swap', 'ArrowLeftRight', 'app'),
+          page('guide', 'guide', 'Guide', '/testnet/guide', 'ph:map-trifold', 'app'),
+          page('swap', 'swap', 'Swap', '/testnet/swap', 'ph:arrows-left-right', 'app'),
           page('mint', 'mint', 'Mint', '/testnet/mint', 'Stamp', 'app'),
           page(
             'reserve-loan',
             'reserve-loan',
             'Floor Loan',
             '/testnet/reserve-loan',
-            'HandCoins',
+            'ph:hand-coins',
             'app'
           ),
-          page('earn', 'earn', 'Earn', '/testnet/earn', 'TrendingUp', 'app'),
-          page('split', 'split', 'Split', '/testnet/split', 'Split', 'app'),
-          page('spolar', 'sPOLAR', 'sPOLAR', '/testnet/sPOLAR', 'Vote', 'app'),
-          page('liquidity', 'liquidity', 'Liquidity', '/testnet/liquidity', 'Waves', 'app'),
-          page('vpeth-testnet', 'vpeth', 'vpETH', '/testnet/vpeth', 'BadgeCheck', 'app'),
-          page('advanced', 'advanced', 'Advanced', '/testnet/advanced', 'SlidersHorizontal', 'app'),
-          page('analytics', 'analytics', 'Analytics', '/testnet/analytics', 'ChartColumn', 'app')
+          page('earn', 'earn', 'Earn', '/testnet/earn', 'ph:trend-up', 'app'),
+          page('split', 'split', 'Split', '/testnet/split', 'ph:arrows-split', 'app'),
+          page('spolar', 'sPOLAR', 'sPOLAR', '/testnet/sPOLAR', 'ph:check-square-offset', 'app'),
+          page('liquidity', 'liquidity', 'Liquidity', '/testnet/liquidity', 'ph:drop', 'app'),
+          page('vpeth-testnet', 'vpeth', 'vpETH', '/testnet/vpeth', 'ph:seal-check', 'app'),
+          page(
+            'advanced',
+            'advanced',
+            'Advanced',
+            '/testnet/advanced',
+            'ph:sliders-horizontal',
+            'app'
+          ),
+          page('analytics', 'analytics', 'Analytics', '/testnet/analytics', 'ph:chart-bar', 'app')
         ]
       }
     ]
@@ -226,15 +251,15 @@ export const NAVIGATION_GROUPS = [
         metaKey: 'risks',
         label: 'Risks',
         routePrefix: '/risks',
-        icon: 'ShieldAlert',
+        icon: 'ph:shield',
         children: [
-          page('risks-overview', 'index', 'Overview', '/risks', 'TriangleAlert', 'reference'),
+          page('risks-overview', 'index', 'Overview', '/risks', 'ph:warning', 'reference'),
           page(
             'security-properties',
             'security-properties',
             'Security Guarantees',
             '/risks/security-properties',
-            'ShieldCheck',
+            'ph:shield-check',
             'reference'
           )
         ]
