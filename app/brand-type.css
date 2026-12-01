@@ -253,11 +253,11 @@ html:not(.dark)
   flex: none;
 }
 
-/* Sidebar icons share one stroke: Phosphor Light is 12/256 of its box, so the
-   older stroked glyphs use the same 1.125/24 and do not thicken when active. */
+/* Sidebar icons share one stroke: Phosphor Regular is 16/256 of its box, so the
+   older stroked glyphs use the same 1.5/24 and do not thicken when active. */
 .pl-nav-icon.pl-glyph:not(.pl-glyph-ph),
 .nextra-sidebar li.active > a .pl-nav-icon.pl-glyph:not(.pl-glyph-ph) {
-  stroke-width: 1.125 !important;
+  stroke-width: 1.5 !important;
 }
 .pl-nav-icon.pl-glyph [data-tone='soft'] {
   opacity: 1 !important;

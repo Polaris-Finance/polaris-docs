@@ -1,6 +1,6 @@
 import { createElement } from 'react'
 import { GLYPH_SHAPES } from './glyph-shapes.mjs'
-import { PHOSPHOR_LIGHT } from './phosphor-light.mjs'
+import { PHOSPHOR_ICONS } from './phosphor-icons.mjs'
 
 /* Renders one entry of GLYPH_SHAPES. Nodes are [tag, attributes, ...children],
    so a glyph can group parts that the hover animations move together. */
@@ -14,7 +14,7 @@ function renderNode([tag, attributes, ...children], key) {
 }
 
 export function Glyph({ className = '', name, size = 24, strokeWidth = 1.8 }) {
-  const phosphor = PHOSPHOR_LIGHT[name]
+  const phosphor = PHOSPHOR_ICONS[name]
   if (phosphor) {
     return createElement(
       'svg',

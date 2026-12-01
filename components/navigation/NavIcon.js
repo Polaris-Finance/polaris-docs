@@ -2,9 +2,9 @@ import { createElement } from 'react'
 import { pathWithBase } from '../../app/site-config.mjs'
 import { Glyph } from '../icons/Glyph.js'
 import { GLYPH_SHAPES } from '../icons/glyph-shapes.mjs'
-import { PHOSPHOR_LIGHT } from '../icons/phosphor-light.mjs'
+import { PHOSPHOR_ICONS } from '../icons/phosphor-icons.mjs'
 
-export const NAV_ICON_REGISTRY = Object.freeze({ ...GLYPH_SHAPES, ...PHOSPHOR_LIGHT })
+export const NAV_ICON_REGISTRY = Object.freeze({ ...GLYPH_SHAPES, ...PHOSPHOR_ICONS })
 
 export const ASSET_ICONS = Object.freeze({
   'asset:peth': '/asset-icons/peth.png',
