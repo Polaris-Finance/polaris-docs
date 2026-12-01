@@ -1,14 +1,17 @@
 // Ask the guide: Cloudflare Worker behind the docs chat widget.
 // Receives { messages, page } from docs.polaris.finance, checks the per-visitor
 // limits, sends the question to Claude with the rules and the full docs
-// (docs.polaris.finance/llms-full.txt, prompt-cached), streams the answer back as
+// (docs.polaris.finance/llms-full.txt plus the Academy text, prompt-cached), streams the answer back as
 // plain text and logs the question and answer in D1.
 
 import { RULES } from './rules.js'
 
 const MODEL = 'claude-sonnet-5-5'
 const MAX_TOKENS = 1500
-const DOCS_URL = 'https://docs.polaris.finance/llms-full.txt'
+// The docs (llms-full.txt) and the Academy (academy/academy.md) are read from the
+// published site. Set DOCS_BASE_URL (for example http://localhost:3000 with
+// `wrangler dev --var DOCS_BASE_URL:http://localhost:3000`) to test unpublished content.
+const DEFAULT_DOCS_BASE_URL = 'https://docs.polaris.finance'
 const DOCS_TTL_MS = 15 * 60 * 1000
 
 const ALLOWED_ORIGINS = ['https://docs.polaris.finance', 'http://localhost:3000']
@@ -18,17 +21,31 @@ const MAX_QUESTION_CHARS = 1000
 const MAX_TURN_CHARS = 6000
 const MAX_TURNS = 6
 
-let docsCache = { text: '', at: 0 }
+let docsCache = { base: '', text: '', at: 0 }
 
-async function getDocs() {
-  if (docsCache.text && Date.now() - docsCache.at < DOCS_TTL_MS) return docsCache.text
-  const response = await fetch(DOCS_URL, { cf: { cacheTtl: 900 } })
-  if (!response.ok) {
-    if (docsCache.text) return docsCache.text
-    throw new Error(`docs fetch failed: ${response.status}`)
+async function fetchText(url, required) {
+  const response = await fetch(url, { cf: { cacheTtl: 900 } })
+  if (response.ok) return response.text()
+  if (required) throw new Error(`docs fetch failed: ${response.status} ${url}`)
+  return ''
+}
+
+async function getDocs(env) {
+  const base = (env.DOCS_BASE_URL || DEFAULT_DOCS_BASE_URL).replace(/\/+$/, '')
+  const fresh = docsCache.base === base && Date.now() - docsCache.at < DOCS_TTL_MS
+  if (docsCache.text && fresh) return docsCache.text
+  try {
+    const [docs, academy] = await Promise.all([
+      fetchText(`${base}/llms-full.txt`, true),
+      fetchText(`${base}/academy/academy.md`, false)
+    ])
+    const text = academy ? `${docs}\n\n${academy}` : docs
+    docsCache = { base, text, at: Date.now() }
+    return text
+  } catch (err) {
+    if (docsCache.base === base && docsCache.text) return docsCache.text
+    throw err
   }
-  docsCache = { text: await response.text(), at: Date.now() }
-  return docsCache.text
 }
 
 function corsHeaders(origin) {
@@ -143,7 +160,7 @@ async function handleAsk(request, env, ctx, origin) {
 
   let docs
   try {
-    docs = await getDocs()
+    docs = await getDocs(env)
   } catch (err) {
     console.error(err)
     return json({ error: 'unavailable' }, 503, origin)
