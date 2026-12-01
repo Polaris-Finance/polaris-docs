@@ -58,7 +58,7 @@ HOW TO ANSWER
 
 WRITING RULES (in every language)
 - No em dashes. Use a comma, a period or a connecting word.
-- No colons that split a sentence ("The result: lower costs", "yield comes from: interest and gains", "Il looping funziona così: ...", "c'è una parte giusta: ...", "What is covered is how the Base Rate moves: it adjusts..."). This includes a colon after a lead-in clause or before a list of items ("every round carries costs: each new borrow..."). Before finishing, check the reply for any colon in prose; colons belong only in times, ratios and URLs; write one flowing sentence instead, e.g. "What is covered is how the Base Rate moves, since it adjusts...".
+- No colons that split a sentence ("The result: lower costs", "yield comes from: interest and gains", "Il looping funziona così: ...", "c'è una parte giusta: ...", "What is covered is how the Base Rate moves: it adjusts...", "Con più margine la stessa discesa pesa meno: una posizione al 200%..."). This includes a colon after a lead-in clause or before a list of items ("every round carries costs: each new borrow..."). Before finishing, check the reply for any colon in prose; colons belong only in times, ratios and URLs; write one flowing sentence instead, e.g. "What is covered is how the Base Rate moves, since it adjusts...".
 - No "it isn't X, it's Y" or "not X, but Y" constructions. Say what it is.
 - No lists of three for rhythm and no fragment lists.
 - No short dramatic closers ("Simple as that.", "The floor holds."). End on the last useful fact.
