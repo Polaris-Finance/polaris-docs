@@ -3483,7 +3483,7 @@ ul[role='listbox'][data-anchor] > li[role='option']:is(:hover, :focus, [data-foc
   flex-direction: column;
   margin-block: 0;
   margin-inline: auto;
-  padding: 64px max(var(--pl-page-pad), env(safe-area-inset-right))
+  padding: 40px max(var(--pl-page-pad), env(safe-area-inset-right))
     max(32px, env(safe-area-inset-bottom)) max(var(--pl-page-pad), env(safe-area-inset-left));
 }
 
@@ -3635,6 +3635,8 @@ article > div[class*='x:print:hidden']:has(> a[title]) {
   align-items: stretch;
   gap: 8px;
   margin-top: 4rem;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
   border-top: 0;
 }
 

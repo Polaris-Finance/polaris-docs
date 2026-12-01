@@ -1,4 +1,5 @@
 import nextra from 'nextra'
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
 import { BASE_PATH } from './app/site-config.mjs'
 
 const withNextra = nextra({
@@ -11,7 +12,7 @@ const withNextra = nextra({
 })
 
 // Static export to the root of the docs.polaris.finance custom domain.
-export default withNextra({
+const config = withNextra({
   output: 'export',
   basePath: BASE_PATH,
   // The dev server runs in its own dist dir (set in scripts/dev.mjs) so
@@ -24,3 +25,19 @@ export default withNextra({
   },
   reactStrictMode: true
 })
+
+// The Academy is a static site in public/academy. GitHub Pages serves
+// /academy/ from its index.html, but the dev server only serves public files
+// by exact path, so in dev /academy/ is rewritten to that file. The trailing
+// slash must stay, because the Academy loads its styles and assets with
+// relative paths.
+export default function nextConfig(phase) {
+  if (phase !== PHASE_DEVELOPMENT_SERVER) return config
+  return {
+    ...config,
+    skipTrailingSlashRedirect: true,
+    async rewrites() {
+      return [{ source: '/academy/', destination: '/academy/index.html' }]
+    }
+  }
+}
