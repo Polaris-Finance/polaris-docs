@@ -88,14 +88,14 @@ h3 {
   height: 25px !important;
   width: auto !important;
 }
-/* Reading text one step larger (17 px instead of 16), same line height in proportion. */
+/* Reading text at 16 px (Aeonik reads larger than its size), with the design's line height. */
 article :is(p, li) {
-  font-size: 17px !important;
+  font-size: 16px !important;
   line-height: 1.72 !important;
 }
 article td,
 article th {
-  font-size: 15.5px !important;
+  font-size: 15px !important;
 }
 
 /* Docs home: Polaris Academy card and the logo texture on the featured cards (design package, Nov 27). */
