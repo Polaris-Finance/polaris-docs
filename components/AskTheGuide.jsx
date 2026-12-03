@@ -88,10 +88,10 @@ const SUGGESTIONS = [
 // The panel title cycles through these until the visitor starts typing.
 const TITLE_PHRASES = [
   'Ask in any language',
+  '用你的语言提问',
   'Chiedi nella tua lingua',
   'Écrivez dans votre langue',
   'Pregunta en tu idioma',
-  '用你的语言提问',
   'Frag in deiner Sprache',
   'あなたの言語で質問',
   'Pergunte no seu idioma',
