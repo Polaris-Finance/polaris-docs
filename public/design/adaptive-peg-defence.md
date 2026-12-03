@@ -18,7 +18,7 @@ Many collateralized asset systems are more effective at defending one side of th
 
 Polaris supports both directions, allowing **pAssets to be bought with pETH or redeemed for pETH at their target value** whenever market conditions create an arbitrage opportunity. Every buy and redemption at peg pays a fee, also referred to as peg arbitrage fee, which is distributed across the market's positions, both mint and collateral-only.
 
-![How Adaptive Peg Defence adjusts minting and redemption incentives to move pAssets back toward their target price](https://docs.polaris.finance/videos/adaptive-peg-defence-poster.jpg)
+![How Adaptive Peg Defense adjusts minting and redemption incentives to move pAssets back toward their target price](https://docs.polaris.finance/videos/adaptive-peg-defence-poster.jpg)
 
 Condition | Arbitrage | Supply effect | Adaptive Peg Defense
 
