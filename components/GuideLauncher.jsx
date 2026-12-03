@@ -4,14 +4,17 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import { GUIDE_MARK } from './guide-mark.mjs'
 
 // The guide's launcher: the Polaris symbol as a small character in a dark circle. Only its four shapes move, on springs.
-// It says hello when it arrives, makes a small gesture now and then, looks towards the pointer, gives under a press and
+// It says hello when it arrives, makes a small gesture every 15 to 30 seconds, looks towards the pointer, gives under a press and
 // slides out its label on hover or focus (and once by itself on the first scroll of a visit). While the panel is open it
 // follows the conversation: it listens while you type, thinks while the answer is on its way, speaks while it streams
-// and nods when it is done. A liquid metal shader fills the shapes where WebGL is available; the gradient is the fallback.
+// and nods when it is done. A liquid metal shader (@paper-design/shaders, bundled) fills the shapes where WebGL is available;
+// the gradient is the fallback.
 // Reduced motion keeps it still.
 
 const SEEN_KEY = 'pl-guide-seen'
-const SHADER_URL = 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm'
+// Once every spring is at rest only the slow breath moves, so the loop drops to about 20 frames a second.
+const REST_FRAME_MS = 50
+const REST_EPSILON = 0.002
 
 export const GuideLauncher = forwardRef(function GuideLauncher(
   { open, mode, label, onToggle },
@@ -52,6 +55,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
     let busy = false,
       timer = null,
       raf = 0,
+      restTimer = 0,
       idleTimer = 0,
       alive = true,
       clipParts = null,
@@ -82,7 +86,23 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
             `translate(${p.d[0] * p.o.v} ${p.d[1] * p.o.v}) rotate(${p.r.v} 82 82)`
           )
         )
-      if (alive) raf = requestAnimationFrame(frame)
+      raf = 0
+      if (!alive || document.hidden) return
+      const atRest = all.every(
+        (q) => Math.abs(q.v - q.t) < REST_EPSILON && Math.abs(q.s) < REST_EPSILON
+      )
+      if (atRest) {
+        restTimer = setTimeout(() => {
+          restTimer = 0
+          raf = requestAnimationFrame(frame)
+        }, REST_FRAME_MS)
+      } else raf = requestAnimationFrame(frame)
+    }
+    // a hidden tab stops the loop; it starts again when the tab comes back
+    const onVisibility = () => {
+      if (document.hidden || still || raf || restTimer) return
+      last = performance.now()
+      raf = requestAnimationFrame(frame)
     }
     const act = async (fn) => {
       if (busy || still) return
@@ -246,6 +266,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
       kick(B.sy, 4)
       kick(B.sx, -3)
     }
+    document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerup', onUp)
     fab.addEventListener('pointerenter', onEnter)
@@ -255,7 +276,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
     fab.addEventListener('blur', onBlur)
     fab.addEventListener('pointerdown', onDown)
 
-    // alone: a small gesture every few seconds; the first visit says hello, and the first scroll shows the label once
+    // alone: a small gesture every 15 to 30 seconds; the first visit says hello, and the first scroll shows the label once
     const idle = () => {
       idleTimer = setTimeout(
         () => {
@@ -265,7 +286,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
           }
           idle()
         },
-        5000 + Math.random() * 6000
+        15000 + Math.random() * 15000
       )
     }
     let seen = false
@@ -295,7 +316,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
       idle()
       ;(async () => {
         try {
-          const P = await import(/* webpackIgnore: true */ SHADER_URL)
+          const P = await import('@paper-design/shaders')
           if (!alive) return
           const NS = 'http://www.w3.org/2000/svg',
             SIZE = 44,
@@ -362,9 +383,11 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
     return () => {
       alive = false
       cancelAnimationFrame(raf)
+      clearTimeout(restTimer)
       stop()
       clearTimeout(idleTimer)
       clearTimeout(helloTimer)
+      document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('scroll', onFirstScroll)
