@@ -137,7 +137,7 @@ export function ClickToPlayVideo({ src, alt, width = 1600, height = 990 }) {
           {alt}
         </span>
       </span>
-      <div className="pl-video-controls">
+      <div className="pl-video-controls" data-pagefind-ignore="all">
         <button
           type="button"
           className="pl-video-toggle"

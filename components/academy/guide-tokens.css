@@ -55,3 +55,39 @@ html.dark {
   --pl-shell-rule: rgba(255, 255, 255, 0.12);
   --pl-focus-ring: #ffffff;
 }
+:root {
+  --nextra-navbar-height: 64px;
+  --pl-z-backdrop: 70;
+  --pl-active: #816515;
+  --pl-tile-bg: #fcfbfb;
+  --pl-icon-gold: #816515;
+  --pl-icon-blue: #3d6f9c;
+  --pl-icon-violet: #6355a6;
+  --pl-icon-green: #4d6b2f;
+  --pl-icon-rust: #9a4f2c;
+}
+html.dark {
+  --pl-active: #ffffff;
+  --pl-tile-bg: #1b1c22;
+  --pl-icon-gold: #d8c9a4;
+  --pl-icon-blue: #7ba5c9;
+  --pl-icon-violet: #9b8fcf;
+  --pl-icon-green: #9dbd76;
+  --pl-icon-rust: #d08b62;
+}
+/* The docs reset (Nextra and Tailwind) sizes every box from its border. */
+.pl-docs-overlay,
+.pl-docs-overlay *,
+.pl-docs-overlay *::before,
+.pl-docs-overlay *::after,
+#pl-academy-guide,
+#pl-academy-guide *,
+#pl-academy-guide *::before,
+#pl-academy-guide *::after {
+  box-sizing: border-box;
+}
+/* On phones the docs dialog draws its own menu button over the navbar; the Academy
+   navbar has a Pages button in that spot, so the docs one is left out here. */
+.pl-docs-overlay .pl-overlay-navbar-control--end {
+  display: none;
+}

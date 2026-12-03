@@ -81,6 +81,27 @@ const noopSubscribe = () => () => {}
 const serverIsMac = () => false
 const clientIsMac = () => /Mac|iPhone|iPad/.test(navigator.platform)
 
+// The Academy is one page with all its sections, so its sections are ranked by how
+// well they match (title words first); docs pages keep Pagefind's document order.
+function rankSubResults(page, term) {
+  const subResults = page.sub_results ?? []
+  if (!/^\/academy\/?(index\.html)?$/.test(cleanUrl(page.url))) return subResults
+  const words = term
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((word) => word.length > 2)
+  const score = (subResult) => {
+    const title = (subResult.title ?? '').toLowerCase()
+    const inTitle = words.filter((word) => title.includes(word)).length
+    const matches = (subResult.weighted_locations ?? []).reduce(
+      (sum, location) => sum + (location.balanced_score ?? location.weight ?? 1),
+      0
+    )
+    return inTitle * 1e6 + matches
+  }
+  return [...subResults].sort((a, b) => score(b) - score(a))
+}
+
 let pagefindPromise = null
 function loadPagefind() {
   if (!pagefindPromise) {
@@ -250,12 +271,14 @@ export function PolarisSearch({ open, onOpenChange, onMenuRequest }) {
             section: page.meta?.section ?? '',
             kind: page.meta?.kind ?? 'concept',
             tone: toneForPath(cleanUrl(page.url)),
-            subResults: (page.sub_results ?? []).slice(0, MAX_SUBRESULTS).map((subResult) => ({
-              url: cleanUrl(subResult.url),
-              title: subResult.title,
-              excerpt: cleanExcerpt(subResult.excerpt),
-              tone: toneForPath(cleanUrl(subResult.url))
-            }))
+            subResults: rankSubResults(page, term)
+              .slice(0, MAX_SUBRESULTS)
+              .map((subResult) => ({
+                url: cleanUrl(subResult.url),
+                title: subResult.title,
+                excerpt: cleanExcerpt(subResult.excerpt),
+                tone: toneForPath(cleanUrl(subResult.url))
+              }))
           })),
           term
         )

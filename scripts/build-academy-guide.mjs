@@ -1,11 +1,13 @@
-// Builds the Academy copy of the "Any questions?" guide. The Academy is a static
-// page outside the Next app, so the same React component is bundled on its own into
+// Builds the Academy copies of the docs search and the "Any questions?" guide. The
+// Academy is a static page outside the Next app, so the same React components are
+// bundled on their own into
 // public/academy/ask-guide/ (git-ignored): entry.js, its lazily loaded chunks (the
 // launcher shader) and style.css. With no
 // ASK_GUIDE_ENDPOINT the bundle renders nothing, exactly as in the docs.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
+import postcss from 'postcss'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const env = {}
@@ -44,8 +46,31 @@ await build({
   logLevel: 'warning'
 })
 
-const css = ['components/academy/guide-tokens.css', 'app/ask-the-guide.css']
-  .map((file) => readFileSync(`${root}${file}`, 'utf8'))
-  .join('\n')
+// The search dialog's rules live in app/globals.css next to the whole docs theme; keep
+// only the rules for the dialog and its rows (and the at-rules wrapping them).
+const SEARCH_RULES = /pl-search|pl-docs-overlay|pl-overlay-|pl-icon-tone-|pl-sr-only/
+const globals = postcss.parse(readFileSync(`${root}app/globals.css`, 'utf8'))
+globals.walkRules((rule) => {
+  if (rule.parent?.type === 'atrule' && /keyframes/.test(rule.parent.name)) return
+  if (!SEARCH_RULES.test(rule.selector)) rule.remove()
+})
+globals.walkAtRules((atRule) => {
+  if (/keyframes/.test(atRule.name) ? !usedKeyframe(atRule.params) : atRule.nodes?.length === 0)
+    atRule.remove()
+})
+globals.walkComments((comment) => comment.remove())
+function usedKeyframe(name) {
+  let used = false
+  globals.walkDecls(/animation/, (decl) => {
+    if (decl.value.includes(name)) used = true
+  })
+  return used
+}
+
+const css = [
+  readFileSync(`${root}components/academy/guide-tokens.css`, 'utf8'),
+  globals.toString(),
+  readFileSync(`${root}app/ask-the-guide.css`, 'utf8')
+].join('\n')
 writeFileSync(`${outdir}/style.css`, css)
 console.log('Built public/academy/ask-guide/')
