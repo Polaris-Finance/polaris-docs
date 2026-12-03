@@ -213,6 +213,7 @@
 }
 
 .pl-guide-title {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -286,8 +287,10 @@
 
 .pl-guide-header-actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .pl-guide-icon-button,
