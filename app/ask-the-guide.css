@@ -2,50 +2,158 @@
    chat panel over the page. Built only from the shell tokens in globals.css
    (--pl-overlay-bg, --pl-ui-*, --pl-ink-*), so light and dark follow the docs. */
 
+/* The launcher: the Polaris symbol as a small character in a dark circle (see GuideLauncher.jsx). */
 .pl-guide-launcher {
-  /* Same treatment as the navbar "Try testnet" button (.pl-nav-testnet). */
   position: fixed;
   right: calc(20px + env(safe-area-inset-right, 0px));
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   z-index: var(--pl-z-sticky);
-  display: inline-flex;
-  height: 32px;
-  min-height: 32px;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0 0.9rem;
+  gap: 6px;
+  font-family: var(--font-sans-stack);
+}
+.pl-guide-fab {
+  --mx: 50%;
+  --my: 30%;
+  --ma: 0deg;
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 32% 26%, #2c2f3a 0%, #16171b 62%);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px -10px rgba(14, 16, 20, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.2s;
+}
+.pl-guide-fab:hover {
+  box-shadow:
+    0 14px 30px -10px rgba(14, 16, 20, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+.dark .pl-guide-fab {
+  background: radial-gradient(circle at 32% 26%, #353845 0%, #22232b 62%);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+/* on hover a barely there light follows the pointer, with a thin spectral ring; the metal carries the hover */
+.pl-guide-fab::before,
+.pl-guide-fab::after {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 0.35s ease-out;
+}
+.pl-guide-fab::before {
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.14) 0,
+    rgba(214, 224, 255, 0.07) 34%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  filter: blur(7px);
+}
+.pl-guide-fab::after {
+  background: conic-gradient(
+    from var(--ma) at var(--mx) var(--my),
+    rgba(255, 140, 214, 0.2),
+    rgba(140, 196, 255, 0.2),
+    rgba(150, 255, 214, 0.17),
+    rgba(255, 226, 150, 0.17),
+    rgba(255, 140, 214, 0.2)
+  );
+  filter: blur(9px);
+  -webkit-mask: radial-gradient(
+    circle at var(--mx) var(--my),
+    transparent 0,
+    #000 42%,
+    transparent 90%
+  );
+  mask: radial-gradient(circle at var(--mx) var(--my), transparent 0, #000 42%, transparent 90%);
+}
+.pl-guide-fab:hover::before,
+.pl-guide-fab:hover::after,
+.pl-guide-fab:focus-visible::before {
+  opacity: 0.3;
+}
+.pl-guide-body,
+.pl-guide-face {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+.pl-guide-body {
+  position: relative;
+  z-index: 1;
+}
+.pl-guide-face {
+  overflow: visible;
+}
+.pl-guide-fab .pt {
+  transform-box: view-box;
+  transform-origin: 82px 82px;
+}
+.pl-guide-metal {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 44px;
+  height: 44px;
+  clip-path: url(#plGuideMetalClip);
+  pointer-events: none;
+}
+.pl-guide-metal canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.pl-guide-label {
+  order: -1;
+  height: 32px;
+  padding: 0 13px;
   border-radius: 8px;
   background: #343433;
   color: #ffffff;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  line-height: 32px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: 10px 0;
+  scale: 0.94;
+  transform-origin: 100% 50%;
   transition:
-    transform 140ms var(--pl-ease-out),
-    background-color 160ms ease;
+    opacity 0.16s ease-out,
+    translate 0.32s cubic-bezier(0.3, 1.4, 0.5, 1),
+    scale 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-
-.pl-guide-launcher:hover {
-  background: color-mix(in srgb, #343433 88%, white 12%);
-}
-
-.pl-guide-launcher:active {
-  transform: scale(0.97);
-}
-
-.dark .pl-guide-launcher {
+.dark .pl-guide-label {
   background: #ffffff;
   color: #000000;
 }
-
-.dark .pl-guide-launcher:hover {
-  background: #e0e0e0;
+.pl-guide-launcher.show-label .pl-guide-label {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
 }
-
-.pl-guide-launcher:focus-visible,
+.pl-guide-fab:focus-visible,
 .pl-guide button:focus-visible {
   outline: 2px solid var(--pl-focus-ring);
   outline-offset: 2px;
@@ -54,12 +162,12 @@
 .pl-guide {
   position: fixed;
   right: calc(20px + env(safe-area-inset-right, 0px));
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   z-index: var(--pl-z-dialog);
   display: flex;
   flex-direction: column;
   width: min(400px, calc(100vw - 40px));
-  height: min(600px, calc(100dvh - 120px));
+  height: min(600px, calc(100dvh - 186px));
   border: 1px solid var(--pl-ui-hairline);
   border-radius: 16px;
   background: var(--pl-overlay-bg);
@@ -590,12 +698,6 @@
     height: min(85dvh, 640px);
     border-radius: 16px 16px 0 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-}
-
-@media (pointer: coarse) {
-  .pl-guide-launcher {
-    min-height: 44px;
   }
 }
 

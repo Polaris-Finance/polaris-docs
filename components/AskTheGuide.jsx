@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { ASK_GUIDE_ENDPOINT, SITE_URL } from '../app/site-config.mjs'
 import { ClickToPlayVideo } from './ClickToPlayVideo'
 import { SplitFlapText } from './SplitFlapText'
+import { GuideLauncher } from './GuideLauncher'
 
 // Videos the guide may embed with a [[video:id]] tag on its own line. The ids and
 // descriptions must match the VISUALS list in assistant/src/rules.js.
@@ -269,7 +270,12 @@ export function AskTheGuide() {
     }
     // A click or tap anywhere outside the panel closes it.
     const onPointerDown = (event) => {
-      if (panelRef.current && !panelRef.current.contains(event.target)) close()
+      if (
+        panelRef.current &&
+        !panelRef.current.contains(event.target) &&
+        !launcherRef.current?.contains(event.target)
+      )
+        close()
     }
     window.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointerDown)
@@ -370,21 +376,27 @@ export function AskTheGuide() {
   if (!ASK_GUIDE_ENDPOINT) return null
 
   const empty = turns.length === 0 && pending === null
+  // what the character does while the panel is open
+  const mode =
+    pending === null
+      ? draft.trim()
+        ? 'listen'
+        : turns.at(-1)?.role === 'assistant'
+          ? 'done'
+          : 'open'
+      : pending === ''
+        ? 'think'
+        : 'speak'
 
   return (
     <>
-      {!open ? (
-        <button
-          ref={launcherRef}
-          type="button"
-          className="pl-guide-launcher"
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-        >
-          Any questions?
-        </button>
-      ) : null}
+      <GuideLauncher
+        ref={launcherRef}
+        open={open}
+        mode={mode}
+        label="Any questions?"
+        onToggle={() => (open ? close() : setOpen(true))}
+      />
 
       {open ? (
         <section
