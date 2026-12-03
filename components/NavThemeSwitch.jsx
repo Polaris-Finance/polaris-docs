@@ -1,9 +1,9 @@
 'use client'
 
 // One-click light/dark toggle for the navbar. Replaces Nextra's ThemeSwitch,
-// which opens a Light / Dark / System listbox. Light stays the default theme
-// (nextThemes.defaultTheme in app/layout.jsx); a click flips to the other
-// mode and next-themes persists the choice.
+// which opens a Light / Dark / System listbox. The theme follows the system
+// setting until the reader picks one (nextThemes.defaultTheme in app/layout.jsx);
+// a click flips to the other mode and next-themes persists the choice.
 //
 // Kept as its own client module: importing theme hooks straight into the
 // server layout lets webpack dev compile them in the react-server layer

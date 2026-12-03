@@ -181,7 +181,7 @@ export default async function RootLayout({ children }) {
           editLink={null}
           feedback={{ content: null }}
           sidebar={{ defaultMenuCollapseLevel: 1, toggleButton: false }}
-          nextThemes={{ defaultTheme: 'light' }}
+          nextThemes={{ defaultTheme: 'system' }}
         >
           {children}
         </Layout>
