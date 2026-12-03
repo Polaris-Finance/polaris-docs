@@ -47,3 +47,6 @@ __pycache__/
 # Ask the guide backend: local secrets and wrangler state
 /assistant/.dev.vars
 /assistant/.wrangler/
+
+# Academy copy of the guide (scripts/build-academy-guide.mjs)
+/public/academy/ask-guide/

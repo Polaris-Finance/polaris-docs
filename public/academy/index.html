@@ -435,6 +435,7 @@ html.dark .pl-content-video:fullscreen{background:rgb(10 14 24)}
 .top .theme-btn{margin-right:-7px}
 .top .search{padding-left:30px !important;background-size:16px !important;background-position:8px 50% !important}
 </style>
+<link rel="stylesheet" href="ask-guide/style.css">
 </head>
 <body>
 
@@ -1712,5 +1713,6 @@ document.querySelectorAll(".pl-content-video").forEach(w=>{
 /* Leaving a page stops its video and rewinds it, so it starts from the beginning on return (as in the Docs) */
 window.addEventListener("hashchange",()=>{const slug=location.hash.slice(1)||"start";document.querySelectorAll(".pl-content-video video").forEach(x=>{const pg=x.closest(".pg");if(pg&&pg.dataset.page===slug)return;x.pause();if(x.currentTime>0)x.currentTime=0})});
 })();</script>
+<script type="module" src="ask-guide/entry.js"></script>
 </body>
 </html>

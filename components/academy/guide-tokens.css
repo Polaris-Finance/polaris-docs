@@ -1,0 +1,57 @@
+/* Docs tokens the guide reads (app/globals.css and app/brand-type.css), for the
+   Academy page, which does not load the docs stylesheets. Keep in step with those files. */
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-pro-medium.woff2') format('woff2');
+  font-weight: 500 900;
+  font-display: swap;
+}
+:root {
+  --font-sans-stack: 'Aeonik', Inter, system-ui, sans-serif;
+  --pl-font-mono: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --pl-surface: rgba(44, 74, 110, 0.045);
+  --pl-card-border: rgba(44, 74, 110, 0.05);
+  --pl-tile-hover: #f7f6f6;
+  --pl-icon-teal: #2f6d68;
+  --pl-ink-heading: #343433;
+  --pl-ink-body: #474645;
+  --pl-ink-caption: #6d6b69;
+  --pl-ink-link: #1b6bef;
+  --pl-link-underline: rgba(26, 136, 248, 0.3);
+  --pl-navbar-bg: #ffffff;
+  --pl-overlay-bg: #ffffff;
+  --pl-ui-ink: #0d1f3c;
+  --pl-ui-muted: #4b5d73;
+  --pl-ui-soft: rgba(13, 31, 60, 0.07);
+  --pl-ui-hairline: rgba(13, 31, 60, 0.12);
+  --pl-shell-rule: #f0f0f0;
+  --pl-focus-ring: #343433;
+  --pl-z-sticky: 30;
+  --pl-z-dialog: 80;
+  --pl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.dark {
+  --pl-surface: #1b1c22;
+  --pl-card-border: rgba(255, 255, 255, 0.06);
+  --pl-tile-hover: #26272e;
+  --pl-icon-teal: #74b3ad;
+  --pl-ink-heading: #ffffff;
+  --pl-ink-body: #e0e0e0;
+  --pl-ink-caption: #a3a3a3;
+  --pl-ink-link: #7ba5c9;
+  --pl-link-underline: rgba(123, 165, 201, 0.4);
+  --pl-navbar-bg: #16171b;
+  --pl-overlay-bg: #1b1c22;
+  --pl-ui-ink: #ffffff;
+  --pl-ui-muted: #a3a3a3;
+  --pl-ui-soft: rgba(255, 255, 255, 0.06);
+  --pl-ui-hairline: rgba(255, 255, 255, 0.12);
+  --pl-shell-rule: rgba(255, 255, 255, 0.12);
+  --pl-focus-ring: #ffffff;
+}
