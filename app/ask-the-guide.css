@@ -124,25 +124,41 @@
   height: 100% !important;
 }
 .pl-guide-label {
-  order: -1;
-  height: 32px;
-  padding: 0 13px;
-  border-radius: 8px;
+  /* 4 Dec: the hover label is the same speech bubble as the invite, above the launcher with its tail pointing down,
+     so the guide always speaks from the same place. */
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% + 12px);
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
   background: #343433;
   color: #ffffff;
   font-size: 14px;
   font-weight: 500;
-  line-height: 32px;
+  line-height: 34px;
   white-space: nowrap;
   pointer-events: none;
+  box-shadow: 0 10px 24px -12px rgba(14, 16, 20, 0.5);
   opacity: 0;
-  translate: 10px 0;
+  translate: 0 8px;
   scale: 0.94;
-  transform-origin: 100% 50%;
+  transform-origin: 88% 100%;
   transition:
     opacity 0.16s ease-out,
     translate 0.32s cubic-bezier(0.3, 1.4, 0.5, 1),
     scale 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.pl-guide-label::after {
+  position: absolute;
+  right: 21px;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 1.5px;
+  background: inherit;
+  content: '';
+  rotate: 45deg;
 }
 .dark .pl-guide-label {
   background: #ffffff;
