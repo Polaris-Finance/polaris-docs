@@ -13,7 +13,8 @@ import { GUIDE_MARK } from './guide-mark.mjs'
 
 const SEEN_KEY = 'pl-guide-seen'
 // 4 Dec: a small "Any questions?" bubble sits next to the launcher from the start, so it reads as a chat. Its x hides it
-// for good on this browser; the launcher and its hover label stay.
+// for the rest of the visit (sessionStorage), so it comes back on the next visit; the launcher and its hover
+// label stay.
 const INVITE_OFF_KEY = 'pl-guide-invite-off'
 const INVITE_DELAY_MS = 1200
 // Once every spring is at rest only the slow breath moves, so the loop drops to about 20 frames a second.
@@ -35,7 +36,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
   useEffect(() => {
     let off = false
     try {
-      off = localStorage.getItem(INVITE_OFF_KEY) === '1'
+      off = sessionStorage.getItem(INVITE_OFF_KEY) === '1'
     } catch {
       /* storage may be blocked */
     }
@@ -50,7 +51,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
     inviteRef.current = false
     setInvite(false)
     try {
-      localStorage.setItem(INVITE_OFF_KEY, '1')
+      sessionStorage.setItem(INVITE_OFF_KEY, '1')
     } catch {
       /* storage may be blocked */
     }
