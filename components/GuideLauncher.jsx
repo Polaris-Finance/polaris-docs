@@ -17,6 +17,12 @@ const SEEN_KEY = 'pl-guide-seen'
 // label stay.
 const INVITE_OFF_KEY = 'pl-guide-invite-off'
 const INVITE_DELAY_MS = 1200
+// 4 Dec: the liquid metal starts in its usual direction (70°), then every 30 to 50 seconds turns slowly (a 5 second
+// ease, 40° to 90°) towards another one, so it changes over time without pulling the eye from the page.
+const FLOW_START_ANGLE = 70
+const FLOW_TURN_MIN_MS = 30000
+const FLOW_TURN_RANGE_MS = 20000
+const FLOW_TURN_MS = 5000
 // Once every spring is at rest only the slow breath moves, so the loop drops to about 20 frames a second.
 const REST_FRAME_MS = 50
 const REST_EPSILON = 0.002
@@ -91,6 +97,8 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
       idleTimer = 0,
       alive = true,
       clipParts = null,
+      flowTimer = 0,
+      flowRaf = 0,
       hover = false,
       isOpen = false
     let last = performance.now()
@@ -370,7 +378,8 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
           dot.src =
             'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
           await dot.decode()
-          new P.ShaderMount(
+          let angle = FLOW_START_ANGLE
+          const metal = new P.ShaderMount(
             host,
             P.liquidMetalFragmentShader,
             {
@@ -383,7 +392,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
               u_repetition: 2,
               u_shiftRed: 0.3,
               u_shiftBlue: 0.3,
-              u_angle: 70,
+              u_angle: angle,
               u_isImage: false,
               u_shape: 1,
               u_fit: P.ShaderFitOptions.contain,
@@ -404,6 +413,27 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
             ['u_image']
           )
           fab.classList.add('has-metal')
+          const turn = () => {
+            flowTimer = setTimeout(
+              () => {
+                if (!alive) return
+                const from = angle
+                const to = from + (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 50)
+                const t0 = performance.now()
+                const step = (now) => {
+                  if (!alive) return
+                  const k = Math.min(1, (now - t0) / FLOW_TURN_MS)
+                  angle = from + (to - from) * (k * k * (3 - 2 * k))
+                  metal.setUniforms({ u_angle: ((angle % 360) + 360) % 360 })
+                  if (k < 1) flowRaf = requestAnimationFrame(step)
+                  else turn()
+                }
+                flowRaf = requestAnimationFrame(step)
+              },
+              FLOW_TURN_MIN_MS + Math.random() * FLOW_TURN_RANGE_MS
+            )
+          }
+          turn()
         } catch {
           clipParts = null
           body.querySelector('.pl-guide-metal')?.remove()
@@ -420,6 +450,8 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
       stop()
       clearTimeout(idleTimer)
       clearTimeout(helloTimer)
+      clearTimeout(flowTimer)
+      cancelAnimationFrame(flowRaf)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
