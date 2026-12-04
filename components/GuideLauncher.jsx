@@ -12,6 +12,10 @@ import { GUIDE_MARK } from './guide-mark.mjs'
 // Reduced motion keeps it still.
 
 const SEEN_KEY = 'pl-guide-seen'
+// 4 Dec: a small "Any questions?" bubble sits next to the launcher from the start, so it reads as a chat. Its x hides it
+// for good on this browser; the launcher and its hover label stay.
+const INVITE_OFF_KEY = 'pl-guide-invite-off'
+const INVITE_DELAY_MS = 1200
 // Once every spring is at rest only the slow breath moves, so the loop drops to about 20 frames a second.
 const REST_FRAME_MS = 50
 const REST_EPSILON = 0.002
@@ -24,7 +28,34 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
   const wrapRef = useRef(null)
   const engine = useRef(null)
   const [showLabel, setShowLabel] = useState(false)
+  const [invite, setInvite] = useState(false)
+  const inviteRef = useRef(false)
   useImperativeHandle(ref, () => buttonRef.current)
+
+  useEffect(() => {
+    let off = false
+    try {
+      off = localStorage.getItem(INVITE_OFF_KEY) === '1'
+    } catch {
+      /* storage may be blocked */
+    }
+    if (off) return undefined
+    const t = setTimeout(() => {
+      inviteRef.current = true
+      setInvite(true)
+    }, INVITE_DELAY_MS)
+    return () => clearTimeout(t)
+  }, [])
+  const dismissInvite = () => {
+    inviteRef.current = false
+    setInvite(false)
+    try {
+      localStorage.setItem(INVITE_OFF_KEY, '1')
+    } catch {
+      /* storage may be blocked */
+    }
+    buttonRef.current?.focus({ preventScroll: true })
+  }
 
   useEffect(() => {
     const fab = buttonRef.current
@@ -305,6 +336,7 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
       }
       if (isOpen || hover) return
       act(acts.wave)
+      if (inviteRef.current) return
       setShowLabel(true)
       await sleep(2800)
       if (!hover) setShowLabel(false)
@@ -319,9 +351,9 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
           const P = await import('@paper-design/shaders')
           if (!alive) return
           const NS = 'http://www.w3.org/2000/svg',
-            SIZE = 44,
-            OFF = (SIZE - 28) / 2,
-            SC = 28 / 164
+            SIZE = 50,
+            OFF = (SIZE - 32) / 2,
+            SC = 32 / 164
           const defs = document.createElementNS(NS, 'svg')
           defs.setAttribute('width', '0')
           defs.setAttribute('height', '0')
@@ -407,9 +439,34 @@ export const GuideLauncher = forwardRef(function GuideLauncher(
     <div
       ref={wrapRef}
       className={
-        'pl-guide-launcher' + (showLabel && !open ? ' show-label' : '') + (open ? ' is-open' : '')
+        'pl-guide-launcher' +
+        (showLabel && !open && !invite ? ' show-label' : '') +
+        (invite && !open ? ' has-invite' : '') +
+        (open ? ' is-open' : '')
       }
     >
+      {invite && !open ? (
+        <div className="pl-guide-invite">
+          <button type="button" className="pl-guide-invite-text" tabIndex={-1} onClick={onToggle}>
+            {label}
+          </button>
+          <button
+            type="button"
+            className="pl-guide-invite-close"
+            aria-label="Hide this message"
+            onClick={dismissInvite}
+          >
+            <svg width="8" height="8" viewBox="0 0 10 10" aria-hidden="true">
+              <path
+                d="M1.5 1.5l7 7M8.5 1.5l-7 7"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      ) : null}
       <span className="pl-guide-label" aria-hidden="true">
         {label}
       </span>

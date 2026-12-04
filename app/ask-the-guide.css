@@ -19,8 +19,8 @@
   --ma: 0deg;
   position: relative;
   display: grid;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   place-items: center;
   padding: 0;
   border: 0;
@@ -94,8 +94,8 @@
 .pl-guide-body,
 .pl-guide-face {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
 }
 .pl-guide-body {
   position: relative;
@@ -110,10 +110,10 @@
 }
 .pl-guide-metal {
   position: absolute;
-  top: -8px;
-  left: -8px;
-  width: 44px;
-  height: 44px;
+  top: -9px;
+  left: -9px;
+  width: 50px;
+  height: 50px;
   clip-path: url(#plGuideMetalClip);
   pointer-events: none;
 }
@@ -153,7 +153,93 @@
   translate: 0 0;
   scale: 1;
 }
+.pl-guide-launcher.has-invite .pl-guide-label {
+  display: none;
+}
+/* 4 Dec: the invite bubble. A speech bubble above the launcher, its tail pointing down at the symbol, so the guide
+   reads as the one asking. Same dark chip as the hover label, with an x on its top-left corner. It takes the hover
+   label's place while it shows, and stays until someone opens the guide or presses the x. */
+.pl-guide-invite {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% + 12px);
+  animation: pl-guide-invite-in 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  transform-origin: 88% 100%;
+}
+.pl-guide-invite::after {
+  position: absolute;
+  right: 21px;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 1.5px;
+  background: #343433;
+  content: '';
+  rotate: 45deg;
+  pointer-events: none;
+}
+.dark .pl-guide-invite::after {
+  background: #ffffff;
+}
+.pl-guide-invite-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #343433;
+  color: #ffffff;
+  font: 500 14px/34px var(--font-sans-stack);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgba(14, 16, 20, 0.5);
+}
+.dark .pl-guide-invite-text {
+  background: #ffffff;
+  color: #000000;
+}
+.pl-guide-invite-close {
+  position: absolute;
+  z-index: 2;
+  top: -6px;
+  left: -6px;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--pl-ui-hairline);
+  border-radius: 50%;
+  background: var(--pl-overlay-bg);
+  color: var(--pl-ink-caption);
+  cursor: pointer;
+  transition: color 0.16s;
+}
+/* a larger invisible hit area around the small circle */
+.pl-guide-invite-close::before {
+  position: absolute;
+  inset: -10px;
+  content: '';
+}
+.pl-guide-invite-close:hover {
+  color: var(--pl-ink-heading);
+}
+@keyframes pl-guide-invite-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
 .pl-guide-fab:focus-visible,
+.pl-guide-invite-close:focus-visible,
 .pl-guide button:focus-visible {
   outline: 2px solid var(--pl-focus-ring);
   outline-offset: 2px;
@@ -162,7 +248,7 @@
 .pl-guide {
   position: fixed;
   right: calc(20px + env(safe-area-inset-right, 0px));
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(94px + env(safe-area-inset-bottom, 0px));
   z-index: var(--pl-z-dialog);
   display: flex;
   flex-direction: column;
@@ -707,6 +793,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pl-guide,
   .pl-guide-launcher,
+  .pl-guide-invite,
   .pl-flap-char {
     animation: none;
     transition: none;
